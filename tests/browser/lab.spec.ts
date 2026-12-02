@@ -52,3 +52,16 @@ test("case study page links back and expands sections", async ({ page }) => {
   await page.getByRole("link", { name: "AI Lab" }).click();
   await expect(page).toHaveURL(/\/lab$/);
 });
+
+test("no page is wider than the smallest phone screen", async ({ browser }) => {
+  // A plain 320px window, which can't stretch to fit wide content.
+  const context = await browser.newContext({ viewport: { width: 320, height: 640 } });
+  const page = await context.newPage();
+  for (const path of ["/", "/lab", "/work/ai-architecture-advisor"]) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(width, path).toBeLessThanOrEqual(320);
+  }
+  await context.close();
+});

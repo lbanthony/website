@@ -46,6 +46,7 @@ test("recruiter questions land on the right topics", () => {
     ["How has your career evolved?", /LaunchFrame/],
     ["What problems are you interested in solving next?", /responsible adoption/],
     ["What’s next for you?", /responsible adoption/],
+    ["How do you think about cloud versus local AI costs?", /AI Architecture Advisor/],
   ];
   for (const [q, expected] of cases)
     assert.match(answerFromProfile(q).answer, expected, q);

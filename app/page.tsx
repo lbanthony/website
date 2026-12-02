@@ -1,8 +1,10 @@
 import Image from "next/image";
 import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
 import { CaseVisual } from "@/components/case-visuals";
+import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { Intersection } from "@/components/intersection";
 import { ProfileGuide } from "@/components/profile-guide";
+import { loadCaseStudies } from "@/lib/content";
 import {
   caseStudies,
   contact,
@@ -20,10 +22,12 @@ function CaseStudyBlock({
   study,
   index,
   size,
+  href,
 }: {
   study: CaseStudy;
   index: number;
   size: "feature" | "feature reverse" | "compact";
+  href?: string;
 }) {
   return (
     <article
@@ -80,30 +84,22 @@ function CaseStudyBlock({
         </div>
       </dl>
       <p className="case-tools mono">{study.tools.join("  ·  ")}</p>
+      {href && (
+        <a className="text-action case-more" href={href}>
+          Read the full case study
+          <ArrowRight size={15} aria-hidden="true" />
+        </a>
+      )}
     </article>
   );
 }
 
 export default function Home() {
+  const pages = new Set(loadCaseStudies().map((c) => c.slug));
+  const pageFor = (id: string) => (pages.has(id) ? `/work/${id}` : undefined);
   return (
     <>
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
-      <header className="site-header wrap">
-        <a href="#home" className="brand" aria-label="Laura Anthony, home">
-          <span className="brand-mark" aria-hidden="true" />
-          Laura Anthony
-        </a>
-        <nav aria-label="Main navigation">
-          <a href="#work">Work</a>
-          <a href="#experience">Experience</a>
-          <a href="#about">About</a>
-          <a href="#contact" className="nav-cta">
-            Contact
-          </a>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main id="main">
         {/* ---------- First screen: the ten second answer ---------- */}
@@ -121,17 +117,12 @@ export default function Home() {
                 Explore my work
                 <ArrowDown size={16} aria-hidden="true" />
               </a>
-              <a className="button" href={`mailto:${contact.email}`}>
-                Email me
-                <ArrowUpRight size={16} aria-hidden="true" />
+              <a className="button" href="/lab">
+                Try the AI Architecture Advisor
+                <ArrowRight size={16} aria-hidden="true" />
               </a>
-              <a
-                className="text-action"
-                href={contact.linkedin}
-                target="_blank"
-                rel="noreferrer"
-              >
-                LinkedIn
+              <a className="text-action" href={`mailto:${contact.email}`}>
+                Email me
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             </div>
@@ -180,9 +171,9 @@ export default function Home() {
             </p>
           </div>
 
-          <CaseStudyBlock study={caseStudies[0]} index={0} size="feature" />
-          <CaseStudyBlock study={caseStudies[1]} index={1} size="feature reverse" />
-          <CaseStudyBlock study={caseStudies[2]} index={2} size="compact" />
+          <CaseStudyBlock study={caseStudies[0]} index={0} size="feature" href={pageFor(caseStudies[0].id)} />
+          <CaseStudyBlock study={caseStudies[1]} index={1} size="feature reverse" href={pageFor(caseStudies[1].id)} />
+          <CaseStudyBlock study={caseStudies[2]} index={2} size="compact" href={pageFor(caseStudies[2].id)} />
 
           <div className="more-work">
             <div className="more-head">
@@ -210,6 +201,29 @@ export default function Home() {
                 </div>
               </details>
             ))}
+          </div>
+        </section>
+
+        {/* ---------- AI Lab teaser ---------- */}
+        <section className="lab-teaser" aria-labelledby="lab-teaser-title">
+          <div className="wrap lab-teaser-inner">
+            <div>
+              <p className="mono section-kicker">AI Lab</p>
+              <h2 id="lab-teaser-title">
+                Should this AI run <em>locally,</em> in the cloud, or both?
+              </h2>
+            </div>
+            <div className="lab-teaser-copy">
+              <p>
+                The AI Architecture Advisor is a working tool I built. Describe a
+                workload and it estimates memory, compares cloud and local costs
+                over time, and explains the tradeoffs, with every formula shown.
+              </p>
+              <a className="button button--solid" href="/lab">
+                Open the Advisor
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </section>
 
@@ -398,21 +412,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="site-footer wrap">
-        <p>© {new Date().getFullYear()} Laura Anthony · Atlanta, Georgia</p>
-        <div>
-          <a href={contact.github} target="_blank" rel="noreferrer">
-            GitHub
-          </a>
-          <a href={contact.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
-          <a href="#home">Back to top</a>
-        </div>
-        <p className="footer-privacy mono">
-          No analytics or ad cookies. Views are my own.
-        </p>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

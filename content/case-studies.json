@@ -1,0 +1,69 @@
+[
+  {
+    "slug": "ai-architecture-advisor",
+    "title": "AI Architecture Advisor",
+    "kicker": "Interactive tool · AI infrastructure economics",
+    "status": "Live on this site",
+    "summary": "A working tool that sizes an AI workload’s memory, compares cloud and local costs over time, and explains the tradeoffs, using transparent formulas instead of an AI model.",
+    "overview": {
+      "problem": "Organizations weighing private AI often start with the wrong question: which hardware to buy. The real drivers are how many people use it at once, how much context each request holds, and what the alternative costs. Those are rarely laid out side by side.",
+      "audience": "IT leaders, architects, and anyone deciding between cloud, local, or hybrid AI",
+      "maturity": "Live and in use on this site. Results are planning estimates, not benchmarks.",
+      "objective": "Make the tradeoffs between cloud, local, and hybrid AI visible in a few minutes, with every number traceable to a formula."
+    },
+    "contribution": {
+      "mine": [
+        "Defined the questions the tool answers and the inputs it needs to answer them.",
+        "Designed the memory model, the cost model, and the rules behind each suggestion.",
+        "Built the calculation engine as a separate module from the interface, with automated tests for every formula.",
+        "Wrote the fictional example scenarios, the methodology, and the limitations."
+      ]
+    },
+    "architecture": {
+      "caption": "How an estimate is produced. Nothing leaves the visitor’s browser, and no AI model is involved.",
+      "boundary": "Runs entirely in the browser",
+      "steps": [
+        { "label": "Workload inputs", "detail": "People, requests, tokens, peak demand" },
+        { "label": "Memory model", "detail": "Weights, context cache, runtime overhead" },
+        { "label": "Cost model", "detail": "Cloud tokens versus hardware, power, and operations" },
+        { "label": "Suggestion rules", "detail": "Privacy requirement, fit, total cost" },
+        { "label": "Charts and tables", "detail": "Cumulative cost, memory breakdown" }
+      ]
+    },
+    "decisions": [
+      {
+        "title": "Formulas, not a language model",
+        "body": "Cost and capacity numbers need to be the same every time and checkable by hand. A deterministic engine makes every result reproducible and testable, and keeps the tool honest about what it doesn’t know."
+      },
+      {
+        "title": "Memory counts more than model weights",
+        "body": "Many sizing guides stop at model size. The context cache grows with context length and with every simultaneous request, and in busy scenarios it is often larger than the model itself. The estimate uses the worst case, where every busy request fills its context."
+      },
+      {
+        "title": "Copies of a model versus a split model",
+        "body": "When the model fits on one machine but the conversations don’t, the better design is several machines each running a full copy. Splitting one model across machines is only needed when the model itself is too large, and it adds network traffic on every token. The tool tells the two apart because their tradeoffs are very different."
+      },
+      {
+        "title": "Prices are inputs, not facts",
+        "body": "Cloud prices and hardware costs change often. Defaults are labeled as examples so the tool never presents a stale number as current."
+      },
+      {
+        "title": "Local isn’t assumed to win",
+        "body": "Operations time, idle hardware, and bursty demand often make cloud cheaper. The rules suggest cloud or hybrid whenever the numbers point that way, and the privacy setting is the only thing that can rule cloud out."
+      }
+    ],
+    "validation": {
+      "method": "Every formula is covered by automated tests that check results against hand calculations, including edge cases such as a machine with no usable memory, workloads that never break even, and privacy settings that must exclude cloud.",
+      "limitations": [
+        "It estimates memory and cost, not speed. Speed has to be measured on real hardware.",
+        "Model shapes are typical of open-weight models and may differ from a specific model.",
+        "It leaves out redundancy, networking hardware, licensing, and data preparation."
+      ]
+    },
+    "lessons": [
+      "In three of the four example scenarios, the context cache takes more memory than the model itself. Only the smallest, quietest workload is dominated by model size.",
+      "In every example scenario, people time for operations is the largest local monthly cost, larger than power and maintenance combined, and it’s easy to leave out of a comparison.",
+      "A good suggestion comes with its caveats. The tool is most useful when it explains why an option was ruled out."
+    ]
+  }
+]

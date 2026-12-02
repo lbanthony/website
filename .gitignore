@@ -10,3 +10,6 @@ public/images/generated/
 .DS_Store
 test-results/
 playwright-report/
+
+# Drafts and unverified content. Never commit: the repository is public.
+content/drafts/

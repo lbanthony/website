@@ -14,7 +14,7 @@ export const headline = {
   place: "Atlanta",
   title: "AI product and engineering leader",
   intro:
-    "I lead teams, shape product strategy, and build human-centered technology. Currently at Apple, with over a decade of experience across education and enterprise.",
+    "I architect, build, and evaluate AI solutions across on-device, hybrid, and private infrastructure, and I lead the teams and strategy around them. Currently at Apple, with over a decade across education and enterprise.",
 };
 
 // The credentials strip on the first screen. The number is the headline;
@@ -84,10 +84,10 @@ export const caseStudies: CaseStudy[] = [
     role: "Product and engineering, end to end. I defined the workflows and built every layer.",
     work: "A native SwiftUI app for Mac and iPad that runs fully on device. It uses Apple’s Foundation Models framework first, falls back to MLX, and never needs a network connection. Designed for guided tutoring, lesson planning, and school workflows, with teachers in control.",
     outcome:
-      "A working prototype in active development, about 58,000 lines of Swift, that keeps student data on the device.",
+      "A working prototype in active development that keeps student data on the device.",
     metrics: [
-      { value: "58K+", label: "lines of Swift across about 237 files" },
       { value: "0", label: "network connections needed" },
+      { value: "2", label: "platforms: Mac and iPad" },
     ],
     tools: ["SwiftUI", "Foundation Models", "MLX", "Mac and iPad"],
     visual: "architecture",
@@ -491,6 +491,33 @@ export const profileTopics = [
       "Laura works at Apple, co-founded LaunchFrame, and led a 14 person team at The Westminster Schools. At Apple she has worked directly with 1,000+ institutions and helped scale a 10 engineer deployment team, with about 60% shorter timelines and a Net Promoter Score of 99.",
     href: "#experience",
     linkLabel: "Follow Laura’s path",
+  },
+  {
+    id: "advisor",
+    keywords: [
+      "advisor",
+      "architecture advisor",
+      "calculator",
+      "cost",
+      "costs",
+      "tco",
+      "total cost",
+      "economics",
+      "sizing",
+      "hardware",
+      "cloud or local",
+      "local or cloud",
+      "cloud versus local",
+      "local versus cloud",
+      "cloud vs local",
+      "ai costs",
+      "ai lab",
+      "lab",
+    ],
+    answer:
+      "Laura built the AI Architecture Advisor, a working tool that estimates memory needs, compares cloud and local costs over time, and explains the tradeoffs for an AI workload. It uses transparent formulas covered by automated tests and fictional example scenarios.",
+    href: "/lab",
+    linkLabel: "Open the AI Architecture Advisor",
   },
   {
     id: "strategy",

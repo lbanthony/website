@@ -66,3 +66,18 @@ Deploy using a host with native Next.js support, such as Vercel, or run `npm run
 Main content arrives as rendered HTML, images use `next/image` with responsive optimization, and only the question guide needs client-side state. Layouts cover phones through large desktops, keyboard navigation, visible focus, native disclosure controls, and reduced-motion preferences. Tailwind v4 targets modern browsers, including Safari 16.4+.
 
 Official references: [Next.js installation](https://nextjs.org/docs/app/getting-started/installation), [Tailwind with Next.js](https://tailwindcss.com/docs/installation/framework-guides/nextjs), [Cloudflare Next.js static deployment](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/).
+
+## Published content and private drafts
+
+This repository is public. Anything committed here can be read by anyone.
+
+- `content/case-studies.json` and `content/benchmarks.json` hold **published** content. Benchmarks only appear on the site when their `status` is `"verified"`.
+- `content/drafts/` holds **unapproved or unverified** content. Git ignores this folder, so it never reaches GitHub or Cloudflare.
+- To preview drafts locally, build with `LAURA_SHOW_DRAFTS=1 npm run build && LAURA_SHOW_DRAFTS=1 npm start`. Never set this variable in Cloudflare.
+- To publish a case study, move its entry from `content/drafts/case-studies.json` to `content/case-studies.json` after it's approved.
+
+## AI Lab
+
+- `lib/advisor.ts` is the AI Architecture Advisor's calculation engine: plain, deterministic formulas with no UI. `tests/advisor.test.ts` checks every formula.
+- `components/advisor.tsx` is the interface. Prices and hardware costs are example inputs, not quotes.
+- `components/performance-lab.tsx` renders benchmarks from `content/benchmarks.json`, using the schema in `lib/content.ts`.
